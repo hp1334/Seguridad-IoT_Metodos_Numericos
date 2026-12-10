@@ -50,42 +50,36 @@ python demo_vivo.py --tol 1e-6 --h 0.1 --lam 0.5 --sigma 1.0
 python demo_vivo.py --tol 1e-6 --h 0.9 --lam 2.5 --sigma 1.0
 ```
 
-## Aporte académico — Evolución de la Fase 1 y trazabilidad del sistema ciberfísico
+## Aporte académico — Guía de exposición de Melany Bejarano (diapositivas 2 y 3)
 
-*Documentación elaborada por Melany Bejarano (Grupo 1).*
+Esta síntesis acompaña la presentación de la Fase 2 del Grupo 1 y explica dos temas: **la evolución del trabajo desde la Fase 1** y **la correspondencia entre los seis componentes físicos y los métodos numéricos**. Se basa en la matriz de correcciones (Anexo A), el artículo técnico IEEE y las diapositivas asignadas.
 
-### De la Fase 1 a la Fase 2
+### Diapositiva 2. Evolución y mejoras de la Fase 1
 
-La Fase 1 abordó la estimación de distancias a partir del RSSI y la posición bidimensional mediante trilateración. La Fase 2 incorpora seguimiento temporal, filtrado, calibración, comparación de algoritmos y evaluación de riesgo. Para que la estimación sea geométricamente válida, se corrigió la ecuación de distancia respecto al ancla `i`:
+La primera fase planteó la estimación de distancias mediante la intensidad de señal Wi-Fi (RSSI) y la localización bidimensional mediante trilateración. En la segunda fase el grupo amplió ese planteamiento para analizar señales a lo largo del tiempo, comparar métodos y modelar un índice de riesgo perimetral.
 
-```text
-(x - xi)^2 + (y - yi)^2 = di^2
-```
+Las mejoras documentadas se organizan así:
 
-Al restar la ecuación de un ancla de referencia `N`, se obtiene la forma linealizada:
+1. **Formulación matemática:** se presenta la ecuación euclidiana de trilateración y su forma linealizada para construir sistemas de ecuaciones.
+2. **Objetivos específicos:** se consolidaron cuatro objetivos orientados a las mejoras de Fase 1, el modelado de los componentes, la comparación de métodos y la validación.
+3. **Comparación de algoritmos:** Bisección, Secante y Newton-Raphson para raíces; Jacobi, Gauss-Seidel y Eliminación Gaussiana para sistemas lineales.
+4. **Evidencia cuantitativa:** tablas de iteraciones, error absoluto, error relativo, residuos y figuras de convergencia.
+5. **Métodos del segundo hemiciclo:** mínimos cuadrados (OLS), interpolación polinómica y spline cúbico natural, diferenciación finita, integración numérica y resolución de EDO.
+6. **Presentación y reproducibilidad:** código modular, pruebas automatizadas, generación de figuras y artículo organizado en formato IEEEtran.
 
-```text
-2(xN - xi)x + 2(yN - yi)y = di^2 - dN^2 + xN^2 - xi^2 + yN^2 - yi^2
-```
+### Diapositiva 3. Función de los seis componentes del sistema
 
-Con varias anclas de coordenadas conocidas se construye `A·X ≈ b`; las ecuaciones normales `(AᵀA)·X = Aᵀb` permiten comparar Eliminación Gaussiana, Jacobi y Gauss-Seidel. Es necesario disponer de distancias estimadas desde al menos tres anclas no colineales para localizar un objetivo en 2D; observar dispositivos mediante un único ESP32 no equivale a disponer de varias anclas.
-
-### Correspondencia entre componentes y métodos numéricos
-
-| Componente | Dato o función | Tratamiento matemático |
+| Componente | Función en la arquitectura | Método numérico relacionado |
 | --- | --- | --- |
-| HC-SR04 | Distancia radial medida en el tiempo | Mediana móvil, mínimos cuadrados y diferencias finitas para velocidad y aproximación. |
-| ESP32 #1 | Adquisición y envío de muestras UDP con variación temporal | Interpolación y remuestreo uniforme mediante spline cúbico natural. |
-| Router D-Link DIR-615 | Infraestructura y escenario de propagación Wi-Fi | Calibración de parámetros del modelo RSSI por mínimos cuadrados (OLS). |
-| ESP32 #2 (WIDS) | Tramas inalámbricas, direcciones MAC y niveles RSSI | Suavizado EMA, estimación de distancias por raíces y trilateración condicionada a disponer de anclas. |
-| Cámara USB | Coordenadas de puntos detectados en píxeles | Homografía del plano del piso mediante DLT y resolución de sistemas lineales. |
-| Raspberry Pi 5 | Procesamiento y modelo de fusión de señales | Integración Trapecio/Simpson y evolución del riesgo con Euler, Heun y RK4. |
+| **Sensor HC-SR04** | Obtener distancias radiales a lo largo del tiempo. | Mediana móvil, mínimos cuadrados y diferencias finitas para estudiar la aproximación. |
+| **ESP32 #1 (nodo de adquisición)** | Transmitir muestras y marcas de tiempo mediante UDP. | Remuestreo temporal e interpolación por spline cúbico natural. |
+| **Router D-Link DIR-615** | Proporcionar la red local y el entorno de propagación Wi-Fi. | Calibración del modelo log-distancia RSSI mediante mínimos cuadrados ordinarios (OLS). |
+| **ESP32 #2 (WIDS)** | Observar tramas inalámbricas, direcciones MAC y potencia RSSI. | Suavizado exponencial (EMA), estimación de distancias mediante raíces y modelo de trilateración 2D. |
+| **Cámara USB** | Registrar puntos en la imagen para relacionarlos con el plano del suelo. | Homografía proyectiva (DLT) y resolución de sistemas por Eliminación Gaussiana. |
+| **Raspberry Pi 5** | Centralizar el procesamiento y el modelo de fusión de señales. | Integración por Trapecio y Simpson; EDO de riesgo mediante Euler, Heun y RK4. |
 
-### Criterios de validación
+### Idea principal para la exposición
 
-1. **Exactitud matemática:** contrastar raíces, sistemas lineales y EDO con soluciones conocidas y las pruebas de `tests/test_metodos.py`.
-2. **Precisión física:** comparar estimaciones con distancias o posiciones medidas; reportar error medio y RMSE, no solo residuos numéricos.
-3. **Condiciones de uso:** registrar la geometría de las anclas y calibrar la homografía con puntos coplanares medidos sobre el suelo.
-4. **Trazabilidad:** distinguir las pruebas reproducibles con datos simulados (`src/modelo/sensores_ciberfisicos.py`) de las mediciones capturadas por el prototipo físico. Los experimentos numéricos no prueban por sí solos la adquisición simultánea de los seis componentes.
+La **Fase 1** estableció los cálculos iniciales de distancia y posición. La **Fase 2** organiza esos cálculos en una arquitectura ciberfísica y suma herramientas para calibrar mediciones, reconstruir trayectorias, comparar precisión y estudiar el comportamiento temporal del riesgo. Cada dispositivo cumple una función específica y se relaciona con al menos un procedimiento matemático del curso.
 
-Esta sección complementa la matriz de correcciones y el artículo técnico de la Fase 2; no modifica ni sustituye los algoritmos del proyecto.
+**Material de consulta:** `MN_Matriz_G1.pdf` (Anexo A), `MN_Proyecto_G1_Padilla.pdf` (Secciones I y III, Tabla I) y `diapos métodods.pdf` (diapositivas 2 y 3).
