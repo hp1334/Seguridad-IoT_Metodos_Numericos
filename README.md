@@ -50,4 +50,42 @@ python demo_vivo.py --tol 1e-6 --h 0.1 --lam 0.5 --sigma 1.0
 python demo_vivo.py --tol 1e-6 --h 0.9 --lam 2.5 --sigma 1.0
 ```
 
-- Revisado por Melany Bejarano: correcciones de la Fase 1 y arquitectura de los seis componentes físicos del sistema ciberfísico.
+## Aporte académico — Evolución de la Fase 1 y trazabilidad del sistema ciberfísico
+
+*Documentación elaborada por Melany Bejarano (Grupo 1).*
+
+### De la Fase 1 a la Fase 2
+
+La Fase 1 abordó la estimación de distancias a partir del RSSI y la posición bidimensional mediante trilateración. La Fase 2 incorpora seguimiento temporal, filtrado, calibración, comparación de algoritmos y evaluación de riesgo. Para que la estimación sea geométricamente válida, se corrigió la ecuación de distancia respecto al ancla `i`:
+
+```text
+(x - xi)^2 + (y - yi)^2 = di^2
+```
+
+Al restar la ecuación de un ancla de referencia `N`, se obtiene la forma linealizada:
+
+```text
+2(xN - xi)x + 2(yN - yi)y = di^2 - dN^2 + xN^2 - xi^2 + yN^2 - yi^2
+```
+
+Con varias anclas de coordenadas conocidas se construye `A·X ≈ b`; las ecuaciones normales `(AᵀA)·X = Aᵀb` permiten comparar Eliminación Gaussiana, Jacobi y Gauss-Seidel. Es necesario disponer de distancias estimadas desde al menos tres anclas no colineales para localizar un objetivo en 2D; observar dispositivos mediante un único ESP32 no equivale a disponer de varias anclas.
+
+### Correspondencia entre componentes y métodos numéricos
+
+| Componente | Dato o función | Tratamiento matemático |
+| --- | --- | --- |
+| HC-SR04 | Distancia radial medida en el tiempo | Mediana móvil, mínimos cuadrados y diferencias finitas para velocidad y aproximación. |
+| ESP32 #1 | Adquisición y envío de muestras UDP con variación temporal | Interpolación y remuestreo uniforme mediante spline cúbico natural. |
+| Router D-Link DIR-615 | Infraestructura y escenario de propagación Wi-Fi | Calibración de parámetros del modelo RSSI por mínimos cuadrados (OLS). |
+| ESP32 #2 (WIDS) | Tramas inalámbricas, direcciones MAC y niveles RSSI | Suavizado EMA, estimación de distancias por raíces y trilateración condicionada a disponer de anclas. |
+| Cámara USB | Coordenadas de puntos detectados en píxeles | Homografía del plano del piso mediante DLT y resolución de sistemas lineales. |
+| Raspberry Pi 5 | Procesamiento y modelo de fusión de señales | Integración Trapecio/Simpson y evolución del riesgo con Euler, Heun y RK4. |
+
+### Criterios de validación
+
+1. **Exactitud matemática:** contrastar raíces, sistemas lineales y EDO con soluciones conocidas y las pruebas de `tests/test_metodos.py`.
+2. **Precisión física:** comparar estimaciones con distancias o posiciones medidas; reportar error medio y RMSE, no solo residuos numéricos.
+3. **Condiciones de uso:** registrar la geometría de las anclas y calibrar la homografía con puntos coplanares medidos sobre el suelo.
+4. **Trazabilidad:** distinguir las pruebas reproducibles con datos simulados (`src/modelo/sensores_ciberfisicos.py`) de las mediciones capturadas por el prototipo físico. Los experimentos numéricos no prueban por sí solos la adquisición simultánea de los seis componentes.
+
+Esta sección complementa la matriz de correcciones y el artículo técnico de la Fase 2; no modifica ni sustituye los algoritmos del proyecto.
