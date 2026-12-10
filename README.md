@@ -49,3 +49,5 @@ python demo_vivo.py --tol 1e-6 --h 0.1 --lam 0.5 --sigma 1.0
 # Ejemplo para mostrar inestabilidad algorítmica de Euler (lam*h > 2):
 python demo_vivo.py --tol 1e-6 --h 0.9 --lam 2.5 --sigma 1.0
 ```
+
+- Revisado por Melany Bejarano: correcciones de la Fase 1 y arquitectura de los seis componentes físicos del sistema ciberfísico.
