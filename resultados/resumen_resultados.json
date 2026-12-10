@@ -1,0 +1,481 @@
+{
+  "epsilon_maquina": 2.220446049250313e-16,
+  "fase1_reproducida": {
+    "n_secante": 2.8727985286113733,
+    "iters_n_secante": 1,
+    "kappa_inf_M": 3.0,
+    "pos_gs": [
+      4.105338228023796,
+      7.8183894924592
+    ],
+    "pos_eg": [
+      4.105323315615065,
+      7.818396948663565
+    ],
+    "pos_jac": [
+      4.105338228023796,
+      7.818404778946379
+    ],
+    "iters_gs": 10,
+    "iters_jac": 19,
+    "error_pos_m": 0.33536250713462357,
+    "error_pos_pct": 3.9454412604073363
+  },
+  "raices_distancia": {
+    "biseccion_iters": 23,
+    "biseccion_evals": 25,
+    "biseccion_val": 1.7999996542930603,
+    "biseccion_ms": 0.15910018000431592,
+    "secante_iters": 7,
+    "secante_evals": 9,
+    "secante_val": 1.7999998347008845,
+    "secante_ms": 0.051780834000965115,
+    "newton_iters": 6,
+    "newton_evals": 18,
+    "newton_val": 1.7999998346619452,
+    "newton_ms": 0.045871618000091985
+  },
+  "ols_rf": {
+    "A_est_dbm": -40.30441348905032,
+    "n_est": 2.8162860767745164,
+    "r2": 0.9926314905917981,
+    "rmse_db": 0.7271957948402912,
+    "kappa_centrado": 11.133774272879013,
+    "kappa_sin_centrar": 20.12857828572742,
+    "tiempo_ms": 0.13350278334352575
+  },
+  "ciberfisico_6_componentes": {
+    "ols_traj_r2": 0.9992055178385404,
+    "ols_traj_rmse_m": 0.02931720021663511,
+    "ols_traj_kappa_centrado": 295.1367236931916,
+    "ols_traj_kappa_sin_centrar": 20831.15907641272,
+    "rmse_lagrange_m": 0.46518116292999084,
+    "max_err_lagrange_m": 1.8093690836646927,
+    "rmse_spline_m": 0.028660494798449055,
+    "max_err_spline_m": 0.07399688822528772,
+    "diff_lagrange_newton_m": 6.469269564490787e-13,
+    "t_star_real_s": 8.38453026630519,
+    "t_star_newton_s": 8.402040755713355,
+    "t_star_newton_iters": 5,
+    "t_star_secante_iters": 5,
+    "t_star_biseccion_iters": 24,
+    "homografia_kappa": 20672.436799432908,
+    "cam_err_medio_m": 0.0316730569455994,
+    "cam_err_max_m": 0.09076286718673683,
+    "E_exact": 6.1447650740256305,
+    "E_trap_an": 6.1445246487022445,
+    "E_simp_an": 6.144765054393358,
+    "E_trap_real": 5.9868936526863585,
+    "E_simp_real": 5.986698603901783,
+    "R_final_exact": 1.5556086837032341,
+    "R_final_rk4_real": 1.5931438620874931,
+    "R_err_max_euler": 0.007900753176423414,
+    "R_err_max_heun": 7.720774282859999e-05,
+    "R_err_max_rk4": 1.4294999461927915e-08,
+    "v_rmse_ms": 0.0013041350646106633
+  },
+  "comparacion_metodos": [
+    {
+      "tarea": "Raíz distancia f(d)=0",
+      "metodo": "Bisección (O(1))",
+      "precision_error": 3.4570693974167455e-07,
+      "unidad_err": "m",
+      "iters_o_evals": "23 it. (25 ev.)",
+      "tiempo_ms": 0.1591
+    },
+    {
+      "tarea": "Raíz distancia f(d)=0",
+      "metodo": "Secante (p≈1.618)",
+      "precision_error": 1.652991155065564e-07,
+      "unidad_err": "m",
+      "iters_o_evals": "7 it. (9 ev.)",
+      "tiempo_ms": 0.0518
+    },
+    {
+      "tarea": "Raíz distancia f(d)=0",
+      "metodo": "Newton-Raphson (p=2)",
+      "precision_error": 1.653380548027883e-07,
+      "unidad_err": "m",
+      "iters_o_evals": "6 it. (18 ev.)",
+      "tiempo_ms": 0.0459
+    },
+    {
+      "tarea": "Trilateración MX=C",
+      "metodo": "Jacobi",
+      "precision_error": 1.684319634437537e-05,
+      "unidad_err": "m",
+      "iters_o_evals": "19 it.",
+      "tiempo_ms": 0.2957
+    },
+    {
+      "tarea": "Trilateración MX=C",
+      "metodo": "Gauss-Seidel",
+      "precision_error": 1.6672579815158277e-05,
+      "unidad_err": "m",
+      "iters_o_evals": "10 it.",
+      "tiempo_ms": 0.1603
+    },
+    {
+      "tarea": "Trilateración MX=C",
+      "metodo": "Elim. Gaussiana (piv.)",
+      "precision_error": 0.0,
+      "unidad_err": "m",
+      "iters_o_evals": "Directo (1 paso)",
+      "tiempo_ms": 0.0093
+    },
+    {
+      "tarea": "Interpolación trayectoria",
+      "metodo": "Lagrange (grado 12)",
+      "precision_error": 0.46518116292999084,
+      "unidad_err": "m (RMSE)",
+      "iters_o_evals": "13 nodos / 101 pts",
+      "tiempo_ms": 0.3421
+    },
+    {
+      "tarea": "Interpolación trayectoria",
+      "metodo": "Newton (grado 12)",
+      "precision_error": 0.46518116292994294,
+      "unidad_err": "m (RMSE)",
+      "iters_o_evals": "13 nodos / 101 pts",
+      "tiempo_ms": 0.0541
+    },
+    {
+      "tarea": "Interpolación trayectoria",
+      "metodo": "Spline cúbico natural",
+      "precision_error": 0.028660494798449055,
+      "unidad_err": "m (RMSE)",
+      "iters_o_evals": "12 tramos C^2",
+      "tiempo_ms": 0.2922
+    },
+    {
+      "tarea": "Integración exposición E",
+      "metodo": "Trapecio compuesto O(h^2)",
+      "precision_error": 0.00024042532338608424,
+      "unidad_err": "u·s",
+      "iters_o_evals": "101 ev. (N=100)",
+      "tiempo_ms": 0.0025
+    },
+    {
+      "tarea": "Integración exposición E",
+      "metodo": "Simpson 1/3 compuesto O(h^4)",
+      "precision_error": 1.9632272696412656e-08,
+      "unidad_err": "u·s",
+      "iters_o_evals": "101 ev. (N=100)",
+      "tiempo_ms": 0.0042
+    },
+    {
+      "tarea": "EDO riesgo R(t) (h=0.1 s)",
+      "metodo": "Euler explícito O(h)",
+      "precision_error": 0.007900753176423414,
+      "unidad_err": "máx |e|",
+      "iters_o_evals": "100 ev.",
+      "tiempo_ms": 0.2114
+    },
+    {
+      "tarea": "EDO riesgo R(t) (h=0.1 s)",
+      "metodo": "Heun / RK2 O(h^2)",
+      "precision_error": 7.720774282859999e-05,
+      "unidad_err": "máx |e|",
+      "iters_o_evals": "200 ev.",
+      "tiempo_ms": 0.395
+    },
+    {
+      "tarea": "EDO riesgo R(t) (h=0.1 s)",
+      "metodo": "Runge-Kutta 4 O(h^4)",
+      "precision_error": 1.4294999461927915e-08,
+      "unidad_err": "máx |e|",
+      "iters_o_evals": "400 ev.",
+      "tiempo_ms": 0.6939
+    }
+  ],
+  "sensibilidad_rssi": [
+    {
+      "sigma_db": 0.0,
+      "error_medio_m": 1.3322676295501878e-15,
+      "error_std_m": 0.0,
+      "error_p95_m": 1.3322676295501878e-15,
+      "error_max_m": 1.3322676295501878e-15
+    },
+    {
+      "sigma_db": 0.5,
+      "error_medio_m": 0.3008287323511767,
+      "error_std_m": 0.168282795539566,
+      "error_p95_m": 0.5772154796766344,
+      "error_max_m": 1.067300055022598
+    },
+    {
+      "sigma_db": 1.0,
+      "error_medio_m": 0.6408249087507785,
+      "error_std_m": 0.4312902917095165,
+      "error_p95_m": 1.467379895249671,
+      "error_max_m": 2.5404948281391815
+    },
+    {
+      "sigma_db": 1.5,
+      "error_medio_m": 0.9415906630078288,
+      "error_std_m": 0.5635872986377782,
+      "error_p95_m": 1.900527965682098,
+      "error_max_m": 3.7531313031683444
+    },
+    {
+      "sigma_db": 2.0,
+      "error_medio_m": 1.2430324981031824,
+      "error_std_m": 0.7891725558709844,
+      "error_p95_m": 2.8028501982274103,
+      "error_max_m": 4.04961600960112
+    },
+    {
+      "sigma_db": 3.0,
+      "error_medio_m": 2.006829842080868,
+      "error_std_m": 1.2719028554286649,
+      "error_p95_m": 4.46969077342507,
+      "error_max_m": 8.232402088720306
+    },
+    {
+      "sigma_db": 4.0,
+      "error_medio_m": 3.018195254776836,
+      "error_std_m": 2.6723097567113805,
+      "error_p95_m": 9.814259708464585,
+      "error_max_m": 13.922797385086701
+    }
+  ],
+  "sensibilidad_geometria": [
+    {
+      "ymax_m": 10.0,
+      "kappa_inf_M": 3.0,
+      "kappa_2_M": 3.0000000000000013,
+      "error_medio_m": 0.5494611238684379,
+      "error_p95_m": 1.0650685129657005,
+      "iters_gs": 2
+    },
+    {
+      "ymax_m": 6.0,
+      "kappa_inf_M": 6.2592592592592595,
+      "kappa_2_M": 4.634602117871658,
+      "error_medio_m": 0.6074846141721154,
+      "error_p95_m": 1.4131754485039711,
+      "iters_gs": 2
+    },
+    {
+      "ymax_m": 3.0,
+      "kappa_inf_M": 19.59259259259259,
+      "kappa_2_M": 15.537119486914712,
+      "error_medio_m": 0.8634887366895279,
+      "error_p95_m": 1.9131092963080816,
+      "iters_gs": 2
+    },
+    {
+      "ymax_m": 1.5,
+      "kappa_inf_M": 68.48148148148147,
+      "kappa_2_M": 59.93924236503087,
+      "error_medio_m": 1.6011903993746979,
+      "error_p95_m": 3.795504458625647,
+      "iters_gs": 2
+    },
+    {
+      "ymax_m": 0.8,
+      "kappa_inf_M": 225.33333333333331,
+      "kappa_2_M": 209.00374873015718,
+      "error_medio_m": 2.88726187251056,
+      "error_p95_m": 7.11842515456258,
+      "iters_gs": 2
+    },
+    {
+      "ymax_m": 0.4,
+      "kappa_inf_M": 866.9999999999998,
+      "kappa_2_M": 834.0009342939092,
+      "error_medio_m": 5.691024537430715,
+      "error_p95_m": 14.113003822946345,
+      "iters_gs": 2
+    }
+  ],
+  "sensibilidad_paso_edo": [
+    {
+      "h_s": 0.05,
+      "lam_h": 0.125,
+      "err_max_euler": 0.0010624935491840067,
+      "err_max_heun": 4.105181008295586e-05,
+      "err_max_rk4": 3.4615803154447455e-08,
+      "evals_euler": 200,
+      "evals_heun": 400,
+      "evals_rk4": 800,
+      "euler_estable": true
+    },
+    {
+      "h_s": 0.1,
+      "lam_h": 0.25,
+      "err_max_euler": 0.002263506293706861,
+      "err_max_heun": 0.0001819041481988526,
+      "err_max_rk4": 6.155969589603794e-07,
+      "evals_euler": 100,
+      "evals_heun": 200,
+      "evals_rk4": 400,
+      "euler_estable": true
+    },
+    {
+      "h_s": 0.2,
+      "lam_h": 0.5,
+      "err_max_euler": 0.005168881202809632,
+      "err_max_heun": 0.0009074591437967724,
+      "err_max_rk4": 1.2457368878095176e-05,
+      "evals_euler": 50,
+      "evals_heun": 100,
+      "evals_rk4": 200,
+      "euler_estable": true
+    },
+    {
+      "h_s": 0.4,
+      "lam_h": 1.0,
+      "err_max_euler": 0.016661931818798426,
+      "err_max_heun": 0.00554716816340458,
+      "err_max_rk4": 0.0003186436885932384,
+      "evals_euler": 25,
+      "evals_heun": 50,
+      "evals_rk4": 100,
+      "euler_estable": true
+    },
+    {
+      "h_s": 0.6,
+      "lam_h": 1.5,
+      "err_max_euler": 0.030932809186296234,
+      "err_max_heun": 0.015584984067953167,
+      "err_max_rk4": 0.002018809451619037,
+      "evals_euler": 17,
+      "evals_heun": 34,
+      "evals_rk4": 68,
+      "euler_estable": true
+    },
+    {
+      "h_s": 0.85,
+      "lam_h": 2.125,
+      "err_max_euler": 0.12304721839768856,
+      "err_max_heun": 0.038038737552621237,
+      "err_max_rk4": 0.010402249824687855,
+      "evals_euler": 12,
+      "evals_heun": 24,
+      "evals_rk4": 48,
+      "euler_estable": false
+    },
+    {
+      "h_s": 1.0,
+      "lam_h": 2.5,
+      "err_max_euler": 2.6264811276757825,
+      "err_max_heun": 3.5027054964155733,
+      "err_max_rk4": 0.024220287635163373,
+      "evals_euler": 10,
+      "evals_heun": 20,
+      "evals_rk4": 40,
+      "euler_estable": false
+    }
+  ],
+  "validacion_externa": [
+    {
+      "tarea": "Raíz distancia implícita (Secante propio)",
+      "referencia_externa": "scipy.optimize.brentq",
+      "valor_propio": 1.799999834661944,
+      "valor_referencia": 1.7999998346619455,
+      "diff_abs": 1.5543122344752192e-15,
+      "diff_rel_pct": 8.635068762476479e-14,
+      "unidad": "m"
+    },
+    {
+      "tarea": "Raíz distancia implícita (Newton-Raphson propio)",
+      "referencia_externa": "scipy.optimize.brentq",
+      "valor_propio": 1.7999998346619446,
+      "valor_referencia": 1.7999998346619455,
+      "diff_abs": 8.881784197001252e-16,
+      "diff_rel_pct": 4.9343250071294165e-14,
+      "unidad": "m"
+    },
+    {
+      "tarea": "Trilateración 2D (Gauss-Seidel propio)",
+      "referencia_externa": "scipy.linalg.solve",
+      "valor_propio": 8.83069157077999,
+      "valor_referencia": 8.83069157077817,
+      "diff_abs": 9.170798926553061e-11,
+      "diff_rel_pct": 1.0385142378769459e-09,
+      "unidad": "m"
+    },
+    {
+      "tarea": "Trilateración 2D (Eliminación Gaussiana propia)",
+      "referencia_externa": "scipy.linalg.solve",
+      "valor_propio": 8.83069157077817,
+      "valor_referencia": 8.83069157077817,
+      "diff_abs": 0.0,
+      "diff_rel_pct": 0.0,
+      "unidad": "m"
+    },
+    {
+      "tarea": "Spline cúbico natural (error máximo en 101 pts)",
+      "referencia_externa": "scipy.interpolate.CubicSpline",
+      "valor_propio": 1.935786058026949,
+      "valor_referencia": 1.935786058026949,
+      "diff_abs": 4.440892098500626e-16,
+      "diff_rel_pct": 1.057355261547768e-14,
+      "unidad": "m"
+    },
+    {
+      "tarea": "Integración exposición E (Trapecio compuesto)",
+      "referencia_externa": "Solución analítica exacta",
+      "valor_propio": 6.1445246487022445,
+      "valor_referencia": 6.1447650740256305,
+      "diff_abs": 0.00024042532338608424,
+      "diff_rel_pct": 0.003912685358832994,
+      "unidad": "u·s"
+    },
+    {
+      "tarea": "Integración exposición E (Simpson 1/3 compuesto)",
+      "referencia_externa": "Solución analítica exacta",
+      "valor_propio": 6.144765054393358,
+      "valor_referencia": 6.1447650740256305,
+      "diff_abs": 1.9632272696412656e-08,
+      "diff_rel_pct": 3.194959035846578e-07,
+      "unidad": "u·s"
+    },
+    {
+      "tarea": "Integración exposición E (Simpson propio vs SciPy)",
+      "referencia_externa": "scipy.integrate.simpson",
+      "valor_propio": 6.144765054393358,
+      "valor_referencia": 6.144765054393358,
+      "diff_abs": 0.0,
+      "diff_rel_pct": 0.0,
+      "unidad": "u·s"
+    },
+    {
+      "tarea": "EDO índice de riesgo R(t) (Euler explícito)",
+      "referencia_externa": "Solución analítica exacta",
+      "valor_propio": 1.5577032794556653,
+      "valor_referencia": 1.5556086837032341,
+      "diff_abs": 0.007900753176423414,
+      "diff_rel_pct": 0.5078882150243031,
+      "unidad": "índice"
+    },
+    {
+      "tarea": "EDO índice de riesgo R(t) (Heun (RK2))",
+      "referencia_externa": "Solución analítica exacta",
+      "valor_propio": 1.555558978458837,
+      "valor_referencia": 1.5556086837032341,
+      "diff_abs": 7.720774282859999e-05,
+      "diff_rel_pct": 0.0049631853844375315,
+      "unidad": "índice"
+    },
+    {
+      "tarea": "EDO índice de riesgo R(t) (Runge-Kutta 4 (RK4))",
+      "referencia_externa": "Solución analítica exacta",
+      "valor_propio": 1.5556086786852699,
+      "valor_referencia": 1.5556086837032341,
+      "diff_abs": 1.4294999517439066e-08,
+      "diff_rel_pct": 9.189328696345942e-07,
+      "unidad": "índice"
+    },
+    {
+      "tarea": "EDO índice de riesgo R(t) (RK4 propio vs SciPy)",
+      "referencia_externa": "scipy.integrate.solve_ivp",
+      "valor_propio": 1.5556086786852699,
+      "valor_referencia": 1.5556086837001049,
+      "diff_abs": 1.4295337719127943e-08,
+      "diff_rel_pct": 9.189546104310538e-07,
+      "unidad": "índice"
+    }
+  ]
+}

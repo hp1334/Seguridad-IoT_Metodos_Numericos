@@ -1,0 +1,15 @@
+tarea,metodo,precision_error,unidad_err,iters_o_evals,tiempo_ms
+Raíz distancia f(d)=0,Bisección (O(1)),3.4570693974167455e-07,m,23 it. (25 ev.),0.1591
+Raíz distancia f(d)=0,Secante (p≈1.618),1.652991155065564e-07,m,7 it. (9 ev.),0.0518
+Raíz distancia f(d)=0,Newton-Raphson (p=2),1.653380548027883e-07,m,6 it. (18 ev.),0.0459
+Trilateración MX=C,Jacobi,1.684319634437537e-05,m,19 it.,0.2957
+Trilateración MX=C,Gauss-Seidel,1.6672579815158277e-05,m,10 it.,0.1603
+Trilateración MX=C,Elim. Gaussiana (piv.),0.0,m,Directo (1 paso),0.0093
+Interpolación trayectoria,Lagrange (grado 12),0.46518116292999084,m (RMSE),13 nodos / 101 pts,0.3421
+Interpolación trayectoria,Newton (grado 12),0.46518116292994294,m (RMSE),13 nodos / 101 pts,0.0541
+Interpolación trayectoria,Spline cúbico natural,0.028660494798449055,m (RMSE),12 tramos C^2,0.2922
+Integración exposición E,Trapecio compuesto O(h^2),0.00024042532338608424,u·s,101 ev. (N=100),0.0025
+Integración exposición E,Simpson 1/3 compuesto O(h^4),1.9632272696412656e-08,u·s,101 ev. (N=100),0.0042
+EDO riesgo R(t) (h=0.1 s),Euler explícito O(h),0.007900753176423414,máx |e|,100 ev.,0.2114
+EDO riesgo R(t) (h=0.1 s),Heun / RK2 O(h^2),7.720774282859999e-05,máx |e|,200 ev.,0.395
+EDO riesgo R(t) (h=0.1 s),Runge-Kutta 4 O(h^4),1.4294999461927915e-08,máx |e|,400 ev.,0.6939

@@ -1,33 +1,4 @@
 .venv/
-venv/
 __pycache__/
-*.py[cod]
+*.pyc
 .pytest_cache/
-.vscode/
-.env
-.env.*
-resultados/
-resultados_*/
-*.respaldo
-src.respaldo/
-*.mp4
-*.avi
-captura_camara_real.png
-camara_mediciones.csv
-
-# Configuración particular del punto de acceso ESP32
-esp32/**/configuracion_local.h
-
-# Lecturas y calibraciones de nuevas pruebas
-anclas.json
-lecturas.json
-configuracion_local.json
-camara_calibracion.json
-*.csv
-
-# Registros previos y pruebas privadas
-/datos_windows_anteproyecto.json
-/registro_ensayo.json
-/evidencia_camara_fedora.png
-/diagnostico_camara_fedora.py.respaldo
-*.log

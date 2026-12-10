@@ -1,0 +1,13 @@
+tarea,referencia_externa,valor_propio,valor_referencia,diff_abs,diff_rel_pct,unidad
+Raíz distancia implícita (Secante propio),scipy.optimize.brentq,1.799999834661944,1.7999998346619455,1.5543122344752192e-15,8.635068762476479e-14,m
+Raíz distancia implícita (Newton-Raphson propio),scipy.optimize.brentq,1.7999998346619446,1.7999998346619455,8.881784197001252e-16,4.9343250071294165e-14,m
+Trilateración 2D (Gauss-Seidel propio),scipy.linalg.solve,8.83069157077999,8.83069157077817,9.170798926553061e-11,1.0385142378769459e-09,m
+Trilateración 2D (Eliminación Gaussiana propia),scipy.linalg.solve,8.83069157077817,8.83069157077817,0.0,0.0,m
+Spline cúbico natural (error máximo en 101 pts),scipy.interpolate.CubicSpline,1.935786058026949,1.935786058026949,4.440892098500626e-16,1.057355261547768e-14,m
+Integración exposición E (Trapecio compuesto),Solución analítica exacta,6.1445246487022445,6.1447650740256305,0.00024042532338608424,0.003912685358832994,u·s
+Integración exposición E (Simpson 1/3 compuesto),Solución analítica exacta,6.144765054393358,6.1447650740256305,1.9632272696412656e-08,3.194959035846578e-07,u·s
+Integración exposición E (Simpson propio vs SciPy),scipy.integrate.simpson,6.144765054393358,6.144765054393358,0.0,0.0,u·s
+EDO índice de riesgo R(t) (Euler explícito),Solución analítica exacta,1.5577032794556653,1.5556086837032341,0.007900753176423414,0.5078882150243031,índice
+EDO índice de riesgo R(t) (Heun (RK2)),Solución analítica exacta,1.555558978458837,1.5556086837032341,7.720774282859999e-05,0.0049631853844375315,índice
+EDO índice de riesgo R(t) (Runge-Kutta 4 (RK4)),Solución analítica exacta,1.5556086786852699,1.5556086837032341,1.4294999517439066e-08,9.189328696345942e-07,índice
+EDO índice de riesgo R(t) (RK4 propio vs SciPy),scipy.integrate.solve_ivp,1.5556086786852699,1.5556086837001049,1.4295337719127943e-08,9.189546104310538e-07,índice
